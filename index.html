@@ -31,6 +31,14 @@
   .nv-dots { position:absolute; left:50%; bottom:clamp(20px,3vw,40px); transform:translateX(-50%); z-index:6; display:flex; gap:10px; }
   .nv-dot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.32); cursor:pointer; transition: background .25s ease, transform .25s ease; border:none; padding:0; }
   .nv-dot.active { background:#2453ff; transform:scale(1.35); }
+  .nv-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:7; display:grid; place-items:center; width:clamp(38px,4vw,54px); height:clamp(38px,4vw,54px); padding:0; border:1px solid rgba(255,255,255,.3); border-radius:50%; background:rgba(5,5,6,.58); color:#fff; cursor:pointer; transition:background .25s ease,border-color .25s ease; -webkit-tap-highlight-color:transparent; }
+  .nv-arrow-prev { left:clamp(12px,3vw,48px); }
+  .nv-arrow-next { right:clamp(12px,3vw,48px); }
+  .nv-arrow:hover,.nv-arrow:focus-visible { background:rgba(36,83,255,.9); border-color:#2453ff; }
+  .nv-arrow:focus-visible { outline:2px solid white; outline-offset:3px; }
+  .nv-arrow span { width:12px; height:12px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(-45deg); margin-left:-4px; }
+  .nv-arrow-prev span { transform:rotate(135deg); margin-left:4px; }
+
 
   @media (max-width: 700px) {
     .nv-city-desc { grid-template-columns: 1fr !important; gap: 10px !important; }
@@ -220,6 +228,8 @@
       <div>desde y hasta:</div>
     </div>
 
+    <button type="button" class="nv-arrow nv-arrow-prev" id="nv-prev" aria-label="Destino anterior" aria-controls="nv-track"><span aria-hidden="true"></span></button>
+    <button type="button" class="nv-arrow nv-arrow-next" id="nv-next" aria-label="Destino siguiente" aria-controls="nv-track"><span aria-hidden="true"></span></button>
     <div class="nv-dots" id="nv-dots"></div>
 
   </section>
@@ -278,6 +288,9 @@
   }
 
   function go(n){ i = n; paint(); startTimer(); }
+  document.getElementById('nv-prev').addEventListener('click', function(){ go((i + SLIDE_COUNT - 1) % SLIDE_COUNT); });
+  document.getElementById('nv-next').addEventListener('click', function(){ go((i + 1) % SLIDE_COUNT); });
+
 
   paint();
   if (trackWrap && 'IntersectionObserver' in window) {
